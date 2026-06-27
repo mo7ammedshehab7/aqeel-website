@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@400;600;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== الإعدادات الأساسية ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Tajawal', 'Cairo', sans-serif;
+  background-color: #ffffff;
+  color: #1a2b32;
+  overflow-x: hidden;
+}
+
+/* النمط الزخرفي الخفيف للخلفيات الفيروزية */
+.pattern-overlay {
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* تأثير الظهور عند التمرير */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* شريط التمرير */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #006778; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #00525f; }
+
+/* أزرار قابلة لإعادة الاستخدام */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-gold px-7 py-3.5 text-base font-bold text-brand-tealDark shadow-lg transition-all hover:scale-105 hover:shadow-xl;
+}
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white px-7 py-3.5 text-base font-bold text-white transition-all hover:bg-white hover:text-brand-teal;
+}
